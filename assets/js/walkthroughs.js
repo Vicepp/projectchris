@@ -844,7 +844,7 @@ window.SITE_WALK = {
   ]
  },
  "pheenyx-capital-website": {
-  "intro": "The company's main website, built in Framer. I keep it up to date with an AI workflow that edits pages directly, using saved reference pages so every edit stays on brand.",
+  "intro": "The company's main website, which I designed and built from scratch in Framer. I keep it up to date with an AI workflow that edits pages directly, using saved reference pages so every edit stays on brand.",
   "steps": [
    {
     "title": "Home page",

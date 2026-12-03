@@ -349,7 +349,7 @@ const SITE = {
       slug: "ghl-email-reporting-automation",
       title: "Automated Email Campaign Reporting from GoHighLevel",
       category: "Business Intelligence",
-      featured: true,
+      featured: false,
       year: "2025–2026",
       client: "Pheenyx Capital Investment",
       role: "Builder",
@@ -728,29 +728,35 @@ const SITE = {
     },
     {
       slug: "pheenyx-capital-website",
-      title: "Pheenyx Capital Company Website",
+      title: "Pheenyx Capital Company Website (Framer)",
       category: "Web Development",
-      featured: false,
+      featured: true,
       year: "2026",
       client: "Pheenyx Capital Investment",
-      role: "Web developer",
-      tagline: "The firm's main site on Framer, maintained with an AI workflow that edits pages through the Framer connector.",
-      tools: ["Framer", "Claude + Framer connector", "Copywriting"],
+      role: "Designer & developer: built it end to end",
+      tagline: "I designed and built the firm's full website in Framer: 11 sections, property pages, events, webinars and investor education. I still run and update it.",
+      tools: ["Framer", "Framer CMS", "Responsive design", "Copywriting", "Claude + Framer connector"],
       links: [
         { label: "Live site", url: "https://phcinvest.com" }
       ],
       metrics: [
-        { value: "1", label: "Company website" },
-        { value: "AI", label: "Assisted page edits" },
-        { value: "↑", label: "Speed of webinar updates" }
+        { value: "11", label: "Sections designed and built" },
+        { value: "100%", label: "Built by me in Framer" },
+        { value: "AI", label: "Assisted page edits" }
       ],
-      challenge: "Webinar dates, offerings and copy change often, and every change needed a designer in the editor.",
+      challenge: "The firm needed one place where investors could see its properties, current deals, events and webinars, learn how passive investing works, and get in touch. It also had to be easy to keep current, because dates and offers change every week.",
       approach: [
-        "Built and maintained the site in Framer.",
-        "Set up an AI editing workflow through the Framer connector, with saved reference pages and copy so edits stay on brand."
+        "Designed and built the whole site myself in Framer, from a blank project to the live phcinvest.com.",
+        "Built the home page, Our Properties, a page for each property, Events, Webinars, Deals, Passive Income education, Testimonials, About, Blog and Contact.",
+        "Used Framer's content system so new properties, events and blog posts are added from a form, without redesigning anything.",
+        "Made every page work on phones, tablets and desktops.",
+        "Connected the webinar and contact forms to the company's CRM so every sign-up lands with the sales team.",
+        "Set up an AI editing workflow through the Framer connector, so routine edits keep the site's style."
       ],
       outcome: [
-        "Routine updates such as new webinar details ship quickly without a design hand-off."
+        "A complete, professional website the firm uses every day to win and inform investors.",
+        "New webinars, events and deals go live the same day, without waiting for a designer.",
+        "Sign-ups from the site go straight into the CRM, so no lead is lost."
       ]
     },
     {
