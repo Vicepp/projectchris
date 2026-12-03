@@ -1936,3 +1936,9 @@ main > .section:nth-of-type(even), body > .section:nth-of-type(even) { backgroun
 .acard__link { margin-top: auto; padding-top: 8px; font-size: 13.5px; color: var(--text); display: inline-flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); }
 .acard__link svg { width: 14px; height: 14px; }
 .acard__link:hover { color: var(--accent); }
+
+/* knowledge center: related projects */
+.aside__rel{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.aside__rel a{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px;line-height:1.45;color:var(--ink,#111);text-decoration:none;padding:10px 12px;border:1px solid var(--line,#e6e6e6);border-radius:10px;transition:border-color .2s,background .2s}
+.aside__rel a:hover{border-color:#fc5b34;background:#fff7f4}
+.aside__rel svg{flex:none;width:14px;height:14px}

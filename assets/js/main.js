@@ -167,7 +167,7 @@
             '<li><a href="projects.html">All projects</a></li>' +
             '<li><a href="cases.html">Case studies</a></li>' +
             '<li><a href="answers.html">AI &amp; automation</a></li>' +
-            '<li><a href="news.html">All news</a></li>' +
+            '<li><a href="news.html">Knowledge Center</a></li>' +
             '<li><a href="' + esc(S.resume) + '" target="_blank" rel="noopener">Résumé (PDF)</a></li>' +
           "</ul></div>" +
           "<div><h4>Social</h4><ul class=\"footer__list\">" +
@@ -297,6 +297,10 @@
     var thumb = isVideo && p.youtubeId && p.youtubeId.indexOf("PASTE") !== 0
       ? '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(p.youtubeId) + '/hqdefault.jpg" alt="" loading="lazy">'
       : "";
+    if (!thumb) {
+      var cov = (p.related || []).map(coverImg).filter(Boolean)[0];
+      if (cov) thumb = '<img src="' + esc(cov) + '" alt="" loading="lazy">';
+    }
     var tags = (isVideo ? "video" : "article") + " " + (p.length === "short" ? "short" : "long");
     return '<a class="post" href="post.html?id=' + encodeURIComponent(p.slug) + '" data-reveal style="--d:' + (i % 3) * 90 + 'ms" data-tags="' + tags + '">' +
       '<div class="post__thumb">' + thumb +
@@ -304,7 +308,7 @@
           (isVideo ? I.play : I.doc) + (isVideo ? "Video" : "Article") + "</span>" +
         '<span class="post__len">' + (p.length === "short" ? "Short" : "Long") + "</span>" +
         (isVideo ? '<span class="post__play">' + icon("play", 20) + "</span>"
-                 : '<span class="post__glyph">' + icon("doc") + "</span>") +
+                 : (thumb ? "" : '<span class="post__glyph">' + icon("doc") + "</span>")) +
       "</div>" +
       '<div class="post__body">' +
         '<div class="post__meta"><span>' + esc(p.category || "") + "</span><i></i><span>" + fmtDate(p.date) + "</span><i></i><span>" + esc(p.readTime || "") + "</span></div>" +
@@ -585,7 +589,7 @@
     var list = sortedPosts();
     var idx = list.findIndex(function (p) { return p.slug === param("id"); });
     if (idx < 0) {
-      host.innerHTML = '<div class="empty"><h3>Post not found</h3><p>It may have been renamed. <a class="tlink" href="news.html">Back to all news</a></p></div>';
+      host.innerHTML = '<div class="empty"><h3>Post not found</h3><p>It may have been renamed. <a class="tlink" href="news.html">Back to the Knowledge Center</a></p></div>';
       return;
     }
     var p = list[idx];
@@ -625,7 +629,11 @@
     host.innerHTML = html;
 
     var url = location.href;
-    qs("#post-aside").innerHTML =
+    var rel = (p.related || []).map(function (s) { return (S.cases || []).find(function (c) { return c.slug === s; }); }).filter(Boolean);
+    var relBox = rel.length ? '<div class="aside__box"><h4>See the project</h4><ul class="aside__rel">' +
+      rel.map(function (c) { return '<li><a href="case.html?id=' + encodeURIComponent(c.slug) + '">' + esc(c.title) + " " + I.arrow + "</a></li>"; }).join("") +
+      "</ul></div>" : "";
+    qs("#post-aside").innerHTML = relBox +
       '<div class="aside__box"><h4>Share</h4><div class="share">' +
         '<a class="share__btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url) + '" aria-label="Share on LinkedIn">' + I.linkedin + "</a>" +
         '<a class="share__btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=' + encodeURIComponent(url) + "&text=" + encodeURIComponent(p.title) + '" aria-label="Share on X">' + I.x + "</a>" +

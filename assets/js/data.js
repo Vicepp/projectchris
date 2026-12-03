@@ -36,7 +36,7 @@ const SITE = {
     { label: "Cases",    href: "cases.html" },
     { label: "Projects", href: "projects.html", mega: true },
     { label: "AI & Automation", href: "answers.html" },
-    { label: "News",     href: "news.html" },
+    { label: "Knowledge Center", href: "news.html" },
     { label: "Contact",  href: "contact.html" }
   ],
 
@@ -1661,6 +1661,650 @@ const SITE = {
         { t: "h2", v: "3. Build for the maintainer" },
         { t: "p",  v: "The dashboard will outlive your involvement with it. Name measures like someone else has to read them, document the source logic, and assume the person maintaining it next quarter has never met you." },
         { t: "p",  v: "Reporting stops being a recurring manual task and becomes a refresh. That is the entire return on the work." }
+      ]
+    },
+    {
+      "slug": "one-pipeline-for-every-lead",
+      "type": "article",
+      "length": "long",
+      "title": "Your leads live in three tools. Here's how I put them in one place.",
+      "date": "2026-11-24",
+      "readTime": "7 min read",
+      "category": "Integrations",
+      "excerpt": "Forms in GoHighLevel, webinars in ClickMeeting, calls in Calendly. Each tool knows part of the story, so nobody knows all of it. This is how I joined them into one pipeline the whole team works from.",
+      "related": [
+        "pheenyx-lead-tracker"
+      ],
+      "body": [
+        {
+          "t": "p",
+          "v": "Most growing teams don't have a lead problem. They have a 'where is that lead?' problem. Someone fills in a form, registers for a webinar, then books a call, and each of those actions lands in a different tool. To know where a person stands, someone has to open three dashboards and remember what they saw."
+        },
+        {
+          "t": "p",
+          "v": "That was the situation when I built the Lead Tracker. Here is the approach, in plain terms, and the decisions that made it hold up."
+        },
+        {
+          "t": "h2",
+          "v": "1. Decide what one lead should become"
+        },
+        {
+          "t": "p",
+          "v": "Before writing any code, I agreed with the team on what a single new lead should produce. The answer was three things: a contact record, a card in the right stage of the pipeline, and a follow-up task with a date and a named owner. If any of the three is missing, the lead can fall through the cracks."
+        },
+        {
+          "t": "h2",
+          "v": "2. Let the tools tell you, instead of asking them"
+        },
+        {
+          "t": "p",
+          "v": "There are two ways to get data out of a tool: keep asking it 'anything new?' (polling), or let it tell you the moment something happens (a webhook). For new leads I chose the webhook. GoHighLevel sends each form submission to my app instantly, it retries on its own if my app is briefly down, and there are no access tokens to expire or rate limits to hit."
+        },
+        {
+          "t": "quote",
+          "v": "Polling is like refreshing your inbox every minute. A webhook is like getting a notification. For leads, you want the notification."
+        },
+        {
+          "t": "h2",
+          "v": "3. Expect messy data, and keep all of it"
+        },
+        {
+          "t": "p",
+          "v": "Different forms send names and answers in different shapes: 'first_name', 'full_name', custom fields, nested lists. I wrote one step that tidies whatever arrives into the same format and matches it to the right questions. Anything it doesn't recognise is kept to one side instead of thrown away, and the original message is stored too. If something looks wrong later, nothing is lost."
+        },
+        {
+          "t": "h2",
+          "v": "4. Keep the rules where the team can change them"
+        },
+        {
+          "t": "p",
+          "v": "Which pipeline a lead goes to, which stage, which tags and who owns it are set inside the app, not in code. When the team changes how they work, they change a dropdown. No developer, no redeploy."
+        },
+        {
+          "t": "h2",
+          "v": "5. Bring the other tools in on a schedule"
+        },
+        {
+          "t": "p",
+          "v": "Webinar attendance and call history don't need to be instant. Those sync daily: who attended, who was new, which calls were booked, cancelled or missed, and how email campaigns performed. They appear on pages the team already opens, so nobody has to log in to ClickMeeting or Calendly to check."
+        },
+        {
+          "t": "h2",
+          "v": "What changed"
+        },
+        {
+          "t": "list",
+          "v": [
+            "Every lead lands in one shared pipeline in real time, already assigned and dated.",
+            "Each person signs in to their own list of follow-ups due today or overdue.",
+            "Webinar, call and email activity sit next to the lead, so the next conversation starts with context."
+          ]
+        },
+        {
+          "t": "p",
+          "v": "The technology here isn't exotic. What makes it work is deciding up front what a lead should become, and building every connection to serve that one outcome."
+        }
+      ]
+    },
+    {
+      "slug": "webhooks-for-business-owners",
+      "type": "article",
+      "length": "short",
+      "title": "Webhooks, explained for people who run a business",
+      "date": "2026-11-12",
+      "readTime": "4 min read",
+      "category": "Integrations",
+      "excerpt": "If you've ever heard 'we just need to connect these two tools', a webhook is usually how it happens. Here's what one is, in plain English, and when to ask for it.",
+      "related": [
+        "calendly-salesmessage-sms",
+        "pheenyx-lead-tracker"
+      ],
+      "body": [
+        {
+          "t": "p",
+          "v": "A webhook is a message one app sends to another the moment something happens. Someone books a call in Calendly, and Calendly immediately sends a short note to whatever address you gave it: 'new booking, here are the details.' Your other system receives it and does its job."
+        },
+        {
+          "t": "h2",
+          "v": "A real example"
+        },
+        {
+          "t": "p",
+          "v": "A sales team used Calendly for bookings and SalesMessage for texting leads. Calendly's built-in text reminders asked leads for a verification code, and bookings made by the team or by an AI booking assistant often didn't send any text at all."
+        },
+        {
+          "t": "p",
+          "v": "I switched off Calendly's texts and set up a webhook instead. Every booking, however it was made, now sends a message to a small script. The script texts the lead a confirmation with the time and join link, then schedules reminders 24 hours and 1 hour before the call."
+        },
+        {
+          "t": "h2",
+          "v": "The part people forget: what happens when plans change"
+        },
+        {
+          "t": "list",
+          "v": [
+            "Cancelled? The scheduled reminders are deleted and the lead gets a friendly 'want to rebook?' text.",
+            "Rescheduled? The old reminders are replaced with new ones for the new time.",
+            "No phone number on the booking? The script finds the contact by email in SalesMessage instead."
+          ]
+        },
+        {
+          "t": "quote",
+          "v": "An automation that only handles the happy path will embarrass you the first time someone cancels."
+        },
+        {
+          "t": "h2",
+          "v": "When to ask for a webhook"
+        },
+        {
+          "t": "p",
+          "v": "Ask for one whenever something should happen immediately after something else, and a person is currently doing it by hand: a booking leads to a text, a form leads to a CRM record, a payment leads to access. If the answer is 'someone checks every morning and copies it across', it's a webhook waiting to be built."
+        },
+        {
+          "t": "p",
+          "v": "One last thing: the passwords and keys that let the apps talk to each other belong in secure settings, never in the code itself. That's a small detail that separates a quick hack from something you can trust."
+        }
+      ]
+    },
+    {
+      "slug": "ai-skills-that-do-the-paperwork",
+      "type": "article",
+      "length": "long",
+      "title": "How I teach AI to do the paperwork, reliably",
+      "date": "2026-11-03",
+      "readTime": "6 min read",
+      "category": "AI & Automation",
+      "excerpt": "Asking a chatbot to 'read this PDF' gives a different answer every time. Packaging the job as a reusable AI skill gives the same structured result every time, for anyone on the team.",
+      "related": [
+        "underwriting-ai-skill-suite",
+        "deal-sourcing-agent",
+        "pii-review-skill"
+      ],
+      "body": [
+        {
+          "t": "p",
+          "v": "Every business has a stack of documents that someone has to read and retype. For the investment team I work with, it was the reports that come with every property: market reports, rent rolls, income statements and tax records. Reading them and copying the numbers into Excel took hours per deal before any thinking could start."
+        },
+        {
+          "t": "p",
+          "v": "I turned each of those jobs into an AI 'skill': a packaged set of instructions, examples and small helper scripts that an AI assistant follows the same way every time. There are now five of them, plus others for sourcing deals and checking data quality."
+        },
+        {
+          "t": "h2",
+          "v": "Why a skill beats a clever prompt"
+        },
+        {
+          "t": "list",
+          "v": [
+            "Consistency: the output always has the same columns, in the same order, with the same names.",
+            "Shareability: it's a file. Anyone on the team can run it without knowing how it works.",
+            "Improvability: when it gets something wrong, I fix the skill once and everyone gets the fix."
+          ]
+        },
+        {
+          "t": "h2",
+          "v": "How I build one"
+        },
+        {
+          "t": "p",
+          "v": "First, I collect real examples, including the awkward ones: different software formats, scanned pages, missing values. Then I write down exactly what a good result looks like, column by column. The AI handles the reading and understanding. Small scripts handle the parts that must be exact, like building the spreadsheet. Finally I test it against documents it hasn't seen."
+        },
+        {
+          "t": "quote",
+          "v": "Let the AI do the reading. Let code do the arithmetic and the formatting."
+        },
+        {
+          "t": "h2",
+          "v": "Know when to stop and ask"
+        },
+        {
+          "t": "p",
+          "v": "A good skill knows its limits. When a value is missing it says so instead of guessing, and where it does look something up online it shows where it found it. My data-review skill goes further: it separates issues it's sure about from ones a person should double-check."
+        },
+        {
+          "t": "h2",
+          "v": "What it changed"
+        },
+        {
+          "t": "p",
+          "v": "Document intake that used to take hours now takes one instruction per document. More importantly, every deal now arrives in the same shape, so deals can actually be compared side by side. The time saved goes into judgment, which is the part that should never be automated."
+        }
+      ]
+    },
+    {
+      "slug": "framer-or-custom-code",
+      "type": "article",
+      "length": "long",
+      "title": "Framer or custom code? How I choose for a business website",
+      "date": "2026-10-27",
+      "readTime": "5 min read",
+      "category": "Web Development",
+      "excerpt": "I've built sites both ways: the Pheenyx Capital site in Framer, and a React site with its own blog system and AI assistant. Here's how I decide which one a project needs.",
+      "related": [
+        "pheenyx-capital-website",
+        "my-expansive-life-website",
+        "montrose-investor-landing"
+      ],
+      "body": [
+        {
+          "t": "p",
+          "v": "A common first question is 'what should we build it in?' The honest answer depends less on technology than on who will update the site, how often, and what it has to do besides look good."
+        },
+        {
+          "t": "h2",
+          "v": "When I choose Framer"
+        },
+        {
+          "t": "p",
+          "v": "I designed and built the Pheenyx Capital website in Framer. The firm's site has eleven sections: properties with their own pages, events, webinars, deals, investor education, testimonials, a blog and contact. The content changes weekly, and it has to look polished on every device."
+        },
+        {
+          "t": "list",
+          "v": [
+            "Design matters most, and the site is mostly pages and content.",
+            "The team needs to publish new events, properties or posts without a developer.",
+            "Speed to launch matters more than unusual features."
+          ]
+        },
+        {
+          "t": "h2",
+          "v": "When I write custom code"
+        },
+        {
+          "t": "p",
+          "v": "For My Expansive Life I built the site in React. The brand needed things a site builder can't do well: its own publishing system with scheduling and an editorial calendar, an AI assistant on every page, and pages rebuilt automatically for search engines whenever a post goes live."
+        },
+        {
+          "t": "list",
+          "v": [
+            "The site needs features of its own, like a members' area, a dashboard or an AI assistant.",
+            "Data must stay private or be handled in a specific way, such as analytics without cookies.",
+            "It has to connect deeply to other systems."
+          ]
+        },
+        {
+          "t": "h2",
+          "v": "Sometimes it's simpler than both"
+        },
+        {
+          "t": "p",
+          "v": "The Montrose investor page is a single fast page with webinar sign-up and forms connected to the CRM, plus a small private analytics dashboard. No builder and no framework, just what the job needed."
+        },
+        {
+          "t": "quote",
+          "v": "Pick the tool that lets the people running the business keep the site current. A beautiful site that's three months out of date is a liability."
+        },
+        {
+          "t": "h2",
+          "v": "My rule of thumb"
+        },
+        {
+          "t": "p",
+          "v": "If the team needs to edit it, start with a builder like Framer. If it needs to do something, build it. Most businesses need the first; growing ones eventually need some of the second, and that's a good problem to have."
+        }
+      ]
+    },
+    {
+      "slug": "landing-pages-that-do-one-job",
+      "type": "article",
+      "length": "short",
+      "title": "A landing page should do one job. Here's how I build them.",
+      "date": "2026-10-15",
+      "readTime": "4 min read",
+      "category": "Web Development",
+      "excerpt": "The best-performing pages I've built ask for exactly one thing. What I include, what I leave out, and how I measure whether it's working.",
+      "related": [
+        "montrose-investor-landing",
+        "outside-the-grind-newsletter"
+      ],
+      "body": [
+        {
+          "t": "p",
+          "v": "A homepage has to serve everyone. A landing page only has to serve one person with one intention: the person who clicked the ad or the email. That's a freedom most landing pages waste."
+        },
+        {
+          "t": "h2",
+          "v": "Start with the single action"
+        },
+        {
+          "t": "p",
+          "v": "For the 'Outside the Grind' newsletter page, the action was 'subscribe'. For the Montrose investor page, it was 'register for the webinar'. Every section on the page exists to make that one action feel obvious and safe."
+        },
+        {
+          "t": "h2",
+          "v": "What goes on the page"
+        },
+        {
+          "t": "list",
+          "v": [
+            "A headline that says what they get, not what you do.",
+            "Proof: photos, press, numbers, or a replay of a past session.",
+            "The sign-up form itself, placed where it's seen without hunting, and repeated further down.",
+            "Answers to the two or three worries that stop people from signing up."
+          ]
+        },
+        {
+          "t": "h2",
+          "v": "What I leave out"
+        },
+        {
+          "t": "p",
+          "v": "The main navigation menu, links to unrelated pages, and anything that's there 'because the other site has it'. Every exit is a lost sign-up."
+        },
+        {
+          "t": "h2",
+          "v": "Measure the buttons, not just the visits"
+        },
+        {
+          "t": "p",
+          "v": "On the Montrose page I gave every call-to-action button a name and recorded which ones people actually clicked, with a small private analytics dashboard that uses no tracking cookies. The same events feed the ad platform, so both systems always agree. After a few days you know which message is working, and you can stop guessing."
+        },
+        {
+          "t": "quote",
+          "v": "You can't improve a page you can't measure, and you can't trust two dashboards that disagree."
+        }
+      ]
+    },
+    {
+      "slug": "building-a-shopify-theme",
+      "type": "article",
+      "length": "long",
+      "title": "What building a Shopify theme from scratch taught me",
+      "date": "2026-10-02",
+      "readTime": "5 min read",
+      "category": "Web Development",
+      "excerpt": "A ready-made theme gets you 80% of the way. When a brand wants its own look, here's what goes into a custom theme that still behaves the way Shopify expects.",
+      "related": [
+        "sayso-style-shopify-theme"
+      ],
+      "body": [
+        {
+          "t": "p",
+          "v": "For a clothing brand called Sayso Style, I built a custom Shopify theme instead of adapting a template. The brand wanted a storefront that looked like theirs, not like everyone else's, but that the owner could still edit in Shopify without calling me."
+        },
+        {
+          "t": "h2",
+          "v": "A store is more pages than you think"
+        },
+        {
+          "t": "p",
+          "v": "Customers see a home page and a product page. The theme has to handle fifteen kinds of page: collections, search results, the cart, the blog and its articles, the account pages, the password page, the 404 page and more. Each one needs to look right with real content, including empty states like 'no results'."
+        },
+        {
+          "t": "p",
+          "v": "To check them all quickly, I built a clickable local preview of every page type. It stays out of the files sent to Shopify, so it never shows up in the live store."
+        },
+        {
+          "t": "h2",
+          "v": "Build it so the owner can edit it"
+        },
+        {
+          "t": "p",
+          "v": "Shopify's modern theme system lets the owner rearrange sections, change text and swap images from the editor. A custom theme should feel just as flexible as a paid one; otherwise you've made the owner dependent on a developer for every banner change."
+        },
+        {
+          "t": "h2",
+          "v": "Let a robot check your work"
+        },
+        {
+          "t": "p",
+          "v": "Shopify has an official checker for themes. I set it to run automatically every time the code changes, so mistakes are caught before they reach the store. I also fixed a quiet problem with how line endings were saved, which otherwise makes Shopify's sync think every file has changed."
+        },
+        {
+          "t": "quote",
+          "v": "The invisible work — checks, previews, clean files — is what makes a theme safe to hand over."
+        },
+        {
+          "t": "p",
+          "v": "The result imports cleanly, passes Shopify's checks, and looks like the brand. That's the whole brief."
+        }
+      ]
+    },
+    {
+      "slug": "making-a-multiplayer-card-game",
+      "type": "article",
+      "length": "long",
+      "title": "Turning a street card game into an online multiplayer game",
+      "date": "2026-09-22",
+      "readTime": "6 min read",
+      "category": "Apps & Games",
+      "excerpt": "Whot is played across Nigeria on tables and in buses. Making strangers play it fairly online, in real time, raised problems I didn't expect.",
+      "related": [
+        "ng-whot"
+      ],
+      "body": [
+        {
+          "t": "p",
+          "v": "NG Whot started as a simple idea: let people play the Whot card game online against each other. Getting a card game to work on one screen is easy. Getting two people on different phones, on different networks, to see exactly the same game at the same time is the real work."
+        },
+        {
+          "t": "h2",
+          "v": "One source of truth"
+        },
+        {
+          "t": "p",
+          "v": "The most important decision was that neither player's phone decides what happened. The game state lives on the server and every move is checked there. Phones only display it. That's what stops cheating and stops two players from seeing different cards."
+        },
+        {
+          "t": "h2",
+          "v": "Real time, without the chaos"
+        },
+        {
+          "t": "p",
+          "v": "I used Supabase, which can push updates to every player the instant something changes. When you play a card, your opponent sees it within moments. The tricky parts are the edges: what if someone's connection drops mid-turn, or both tap at once? Each of those needs a clear rule."
+        },
+        {
+          "t": "h2",
+          "v": "Finding someone to play with"
+        },
+        {
+          "t": "list",
+          "v": [
+            "Matchmaking pairs you with another player, with a countdown so you're not waiting forever.",
+            "Invites and share links let you challenge a friend directly.",
+            "Tournaments pair players automatically on a schedule, run by the database itself."
+          ]
+        },
+        {
+          "t": "h2",
+          "v": "Thinking ahead"
+        },
+        {
+          "t": "p",
+          "v": "I also designed the next stage on paper before building it: player wallets, wagers held safely until a game ends, a platform fee, an offline mode for poor connections and an admin portal. Planning money features early matters, because they're very hard to add safely later."
+        },
+        {
+          "t": "quote",
+          "v": "Games are the best teacher for real-time software. Users notice a half-second delay immediately."
+        },
+        {
+          "t": "p",
+          "v": "NG Whot is playable online today on desktop and mobile. Everything I learned about keeping many screens in sync applies just as much to business dashboards and team tools."
+        }
+      ]
+    },
+    {
+      "slug": "blockchain-receipts-explained",
+      "type": "article",
+      "length": "long",
+      "title": "What a blockchain fee portal taught me about trust",
+      "date": "2026-09-10",
+      "readTime": "5 min read",
+      "category": "Apps & Games",
+      "excerpt": "For a university research project I built a fee portal where every payment is written to a ledger that shows if anyone alters it. Here's the idea, without the hype.",
+      "related": [
+        "ui-blockchain-student-portal"
+      ],
+      "body": [
+        {
+          "t": "p",
+          "v": "The question behind this project was simple: if a student pays fees, how can the student, the lecturer and the bursary all be sure the record hasn't been changed later? I built a working demonstration with three portals, one for each of them."
+        },
+        {
+          "t": "h2",
+          "v": "The idea in one paragraph"
+        },
+        {
+          "t": "p",
+          "v": "A blockchain is a list of records where each new entry includes a fingerprint of the one before it. Change any old record and its fingerprint changes, which breaks the link to everything after it. You don't need to trust whoever holds the list; you can check it."
+        },
+        {
+          "t": "h2",
+          "v": "What the student sees"
+        },
+        {
+          "t": "p",
+          "v": "The student chooses which fees to pay, checks out by card or cryptocurrency, and watches their payment being added to the ledger. They then get a receipt with a unique code, the ledger reference and a QR code anyone can use to verify it."
+        },
+        {
+          "t": "h2",
+          "v": "What the bursary sees"
+        },
+        {
+          "t": "p",
+          "v": "The bursary has a ledger explorer showing every payment and can verify any receipt. The lecturer portal shows which students are cleared."
+        },
+        {
+          "t": "h2",
+          "v": "Showing, not telling"
+        },
+        {
+          "t": "p",
+          "v": "The part that landed best in the presentation was a 'demonstrate tampering' button. It changes one old payment, and the explorer immediately shows the chain breaking at exactly that record. Ten seconds of that explains more than ten slides."
+        },
+        {
+          "t": "quote",
+          "v": "If you want people to trust a system, show them what happens when someone tries to cheat it."
+        },
+        {
+          "t": "p",
+          "v": "The same principle applies well beyond blockchain: build records that are easy to verify, and make problems visible instead of hidden."
+        }
+      ]
+    },
+    {
+      "slug": "ai-video-production-styles",
+      "type": "article",
+      "length": "long",
+      "title": "Doodle, documentary or kinetic text? Choosing an explainer video style",
+      "date": "2026-08-30",
+      "readTime": "5 min read",
+      "category": "Video & Content",
+      "excerpt": "I produce animated explainers in several styles with an AI production system I built. Each style suits a different message. Here's how I choose.",
+      "related": [
+        "tech-they-dont-explain",
+        "ai-website-tutorial-videos"
+      ],
+      "body": [
+        {
+          "t": "p",
+          "v": "For my channel, The Tech They Don't Explain, I make 6 to 8 minute animated explainers. Doing that alone on a schedule is only possible because I built a production system: it turns a script into a 40-scene storyboard, writes the image prompts, renders each scene as HD video and checks every file before editing. But the system doesn't choose the style. The message does."
+        },
+        {
+          "t": "h2",
+          "v": "Whiteboard doodle (VideoScribe style)"
+        },
+        {
+          "t": "p",
+          "v": "A hand draws each idea on a white board as it's explained. It's warm, friendly and easy to follow. I use it for 'how does this work?' topics, where viewers need to build understanding step by step."
+        },
+        {
+          "t": "h2",
+          "v": "Documentary"
+        },
+        {
+          "t": "p",
+          "v": "Dark, cinematic and investigative, with film grain and moody lighting. I use it when there's a story: a real incident, a mystery, consequences. It holds attention for longer videos."
+        },
+        {
+          "t": "h2",
+          "v": "Kinetic text"
+        },
+        {
+          "t": "p",
+          "v": "Bold words appear exactly as they're spoken, timed to the voice-over. It's perfect for vertical shorts on TikTok, Reels and X, where many people watch with the sound off."
+        },
+        {
+          "t": "h2",
+          "v": "Illustrated scenes and doodle overlays"
+        },
+        {
+          "t": "p",
+          "v": "Animated drawings that appear above a presenter while they talk, to show what they're describing. Good for tutorials and talking-head videos that need extra clarity."
+        },
+        {
+          "t": "h2",
+          "v": "Brand intros"
+        },
+        {
+          "t": "p",
+          "v": "Short animated logo reveals, plus thumbnails and banners in the same look, so every video is recognisable before it starts."
+        },
+        {
+          "t": "quote",
+          "v": "Pick the style for the viewer's question: 'how does it work?' wants a doodle, 'what happened?' wants a documentary, and 'quick, tell me' wants kinetic text."
+        }
+      ]
+    },
+    {
+      "slug": "protecting-personal-data-with-ai",
+      "type": "article",
+      "length": "short",
+      "title": "Using AI on business data without leaking people's details",
+      "date": "2026-08-25",
+      "readTime": "4 min read",
+      "category": "AI & Automation",
+      "excerpt": "AI makes document work faster, but documents are full of names, emails and phone numbers. These are the habits I build into every AI workflow.",
+      "related": [
+        "pii-review-skill",
+        "my-expansive-life-website",
+        "pheenyx-lead-tracker"
+      ],
+      "body": [
+        {
+          "t": "p",
+          "v": "Personal details — names, emails, phone numbers, addresses — show up in almost every business document. I've reviewed personal-data tasks for AI training projects and built systems that handle customer data every day. A few habits do most of the protecting."
+        },
+        {
+          "t": "h2",
+          "v": "1. Keep keys and data on the server"
+        },
+        {
+          "t": "p",
+          "v": "When I added an AI assistant to the My Expansive Life website, the AI requests go through the server, so the secret keys never reach the visitor's browser. The same goes for my lead tracker: the webinar tool's key lives on the server, and only signed-in team members can use it."
+        },
+        {
+          "t": "h2",
+          "v": "2. Only send what the AI needs"
+        },
+        {
+          "t": "p",
+          "v": "If the job is to summarise a property's income, the AI doesn't need tenant names. Strip or mask personal details before sending, and add them back afterwards if needed."
+        },
+        {
+          "t": "h2",
+          "v": "3. Check consistently, against written rules"
+        },
+        {
+          "t": "p",
+          "v": "For data-labelling work I built an AI review skill that checks each task against the project's privacy guidelines. It sorts problems into missed personal data, wrong transformations and false alarms, and keeps unsure cases separate so a person decides. Written rules applied the same way every time beat memory."
+        },
+        {
+          "t": "h2",
+          "v": "4. Measure without spying"
+        },
+        {
+          "t": "p",
+          "v": "On the Montrose investor page, the analytics count visits with an anonymous scrambled ID instead of tracking cookies. You still learn which buttons work, without following anyone around the internet."
+        },
+        {
+          "t": "quote",
+          "v": "Privacy isn't a feature you add at the end. It's a set of small decisions you make at every step."
+        },
+        {
+          "t": "p",
+          "v": "Even the screenshots in this portfolio have emails and phone numbers blurred. It's a habit, and habits are what protect people."
+        }
       ]
     }
 
