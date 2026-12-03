@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cases — Paul Phillip Christopher</title>
+<meta name="description" content="Case studies: integrations, AI agents, websites, apps, reporting, video and underwriting work by Paul Phillip Christopher.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fc5b34'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' fill='white' text-anchor='middle'%3EPC%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="cases">
+
+<section class="phead">
+  <div class="phead__glow"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> <span>/</span> <span>Cases</span></div>
+    <h1 data-rise>Find out how I turn process into performance</h1>
+    <p data-reveal style="--d:200ms">
+      Integrations, AI agents, websites, apps, reporting, video and underwriting, filterable by category.
+      Each case covers the actual problem, what I built, and what changed as a result.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="filters" id="case-filters" data-filter-group data-filter-target="#cases-all" data-filter-attr="cat"></div>
+    <div class="grid grid--3" id="cases-all"></div>
+    <div class="empty js-empty" style="display:none;margin-top:24px">
+      <h3>Nothing in this category yet</h3>
+      <p>Pick another filter, or <a class="tlink" href="contact.html">get in touch</a> about work like this.</p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" id="marquee-tools"></div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-head__text">
+        <span class="eyebrow">Approach</span>
+        <h2 data-reveal>The method behind every case</h2>
+      </div>
+    </div>
+    <div class="grid grid--4" id="process"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta" data-reveal="scale">
+      <span class="eyebrow" style="justify-content:center">Let's talk</span>
+      <h2>Recognise your own problem in one of these?</h2>
+      <p>That's usually the fastest place to start. Tell me which one and what your version looks like.</p>
+      <div class="cta__actions">
+        <a class="btn btn--lg" href="contact.html"><span>Book a consultation</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--lg btn--ghost" href="services.html"><span>View services</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/data.js?v=11"></script>
+<script>
+  /* build category chips before the engine binds them */
+  (function () {
+    var host = document.getElementById("case-filters");
+    if (!host || !window.SITE) return;
+    var cats = [];
+    SITE.cases.forEach(function (c) { if (cats.indexOf(c.category) < 0) cats.push(c.category); });
+    host.innerHTML =
+      '<button class="filter is-active" data-value="all">All work</button>' +
+      cats.map(function (c) {
+        return '<button class="filter" data-value="' + c + '">' + c + "</button>";
+      }).join("");
+  })();
+</script>
+<script src="assets/js/walkthroughs.js?v=11"></script>
+<script src="assets/js/main.js?v=11"></script>
+</body>
+</html>

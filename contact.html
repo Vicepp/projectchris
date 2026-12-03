@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Paul Phillip Christopher</title>
+<meta name="description" content="Get in touch about a website, web app, AI agent, integration, automated reporting or a developer role.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fc5b34'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' fill='white' text-anchor='middle'%3EPC%3C/text%3E%3C/svg%3E">
+</head>
+<body data-page="contact">
+
+<section class="phead">
+  <div class="phead__glow"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> <span>/</span> <span>Contact</span></div>
+    <h1 data-rise>I'll be glad to collaborate with you</h1>
+    <p data-reveal style="--d:200ms">
+      Something to build, tools to connect, a report to automate, or a role you think fits — send the details
+      and I'll come back with an honest answer, including when I'm not the right person for it.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="contact-grid">
+
+      <!-- form -->
+      <div data-reveal>
+        <span class="eyebrow">Send a message</span>
+        <h2 style="font-size:clamp(24px,3vw,34px);margin-top:16px;margin-bottom:30px">Tell me what you're working on</h2>
+
+        <form id="contact-form" novalidate>
+          <div class="grid grid--2" style="gap:0 20px">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" placeholder="Jane Smith" required>
+            </div>
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" placeholder="Acme Capital">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" placeholder="+1 555 000 0000">
+          </div>
+
+          <div class="field">
+            <label for="service">What do you need?</label>
+            <select id="service" name="service">
+              <option>Website or web app</option>
+              <option>AI Agents &amp; Workflow Automation</option>
+              <option>CRM, API &amp; Webhook Integrations</option>
+              <option>Business Intelligence &amp; Dashboards</option>
+              <option>Real Estate Underwriting &amp; Analysis</option>
+              <option>Supply Chain &amp; Process Optimization</option>
+              <option>A full-time role</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Details</label>
+            <textarea id="message" name="message" placeholder="The property, the process, or the problem — a few sentences is plenty to start."></textarea>
+          </div>
+
+          <button class="btn btn--lg" type="submit" style="width:100%"><span>Send message</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+
+          <p id="form-status" class="note" style="display:none;margin-top:18px"></p>
+
+          <p class="note" style="margin-top:18px">
+            This form opens your own email app with everything filled in — nothing is stored or sent by the website.
+            To collect submissions automatically instead, see the <code>Contact form</code> section in <code>README.md</code>.
+          </p>
+        </form>
+      </div>
+
+      <!-- direct details -->
+      <div data-reveal="right" style="--d:120ms">
+        <span class="eyebrow">Direct</span>
+        <h2 style="font-size:clamp(24px,3vw,34px);margin-top:16px;margin-bottom:30px">Or reach me straight away</h2>
+
+        <div style="display:grid;gap:14px">
+          <a class="contact-card" href="" data-bind-href="mailtoEmail">
+            <span class="contact-card__ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <span><small>Email</small><strong data-bind="email"></strong></span>
+          </a>
+
+          <a class="contact-card" href="" data-bind-href="telPhone">
+            <span class="contact-card__ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            </span>
+            <span><small>Phone</small><strong data-bind="phone"></strong></span>
+          </a>
+
+          <a class="contact-card" href="" data-bind-href="linkedin" target="_blank" rel="noopener">
+            <span class="contact-card__ic">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.3 8.4h3.3V21H3.3V8.4Zm5.6 0h3.16v1.72h.05c.44-.8 1.52-1.65 3.12-1.65 3.34 0 3.96 2.12 3.96 5.03V21h-3.3v-6c0-1.43-.03-3.28-2-3.28-2 0-2.3 1.56-2.3 3.17V21H8.9V8.4Z"/></svg>
+            </span>
+            <span><small>LinkedIn</small><strong>Connect with me</strong></span>
+          </a>
+
+          <a class="contact-card" href="" data-bind-href="youtube" target="_blank" rel="noopener">
+            <span class="contact-card__ic">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.8-.48-5.6a2.9 2.9 0 0 0-2.05-2.06C18.66 3.85 12 3.85 12 3.85s-6.66 0-8.47.49A2.9 2.9 0 0 0 1.48 6.4C1 8.2 1 12 1 12s0 3.8.48 5.6a2.9 2.9 0 0 0 2.05 2.06c1.81.49 8.47.49 8.47.49s6.66 0 8.47-.49a2.9 2.9 0 0 0 2.05-2.06C23 15.8 23 12 23 12ZM9.8 15.4V8.6l5.9 3.4-5.9 3.4Z"/></svg>
+            </span>
+            <span><small>YouTube</small><strong>Watch the breakdowns</strong></span>
+          </a>
+
+          <div class="contact-card" style="cursor:default">
+            <span class="contact-card__ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            </span>
+            <span><small>Based in</small><strong data-bind="location"></strong></span>
+          </div>
+
+          <a class="contact-card" href="" data-bind-href="resume" target="_blank" rel="noopener">
+            <span class="contact-card__ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            </span>
+            <span><small>Résumé</small><strong>Download the PDF</strong></span>
+          </a>
+        </div>
+
+        <div class="card" style="margin-top:26px">
+          <h3 style="font-size:18px">What happens next</h3>
+          <ul class="svc__points" style="border-top:0;padding-top:16px;margin-top:0">
+            <li>I reply personally, usually within one business day</li>
+            <li>A short call to understand the actual process, not just the ask</li>
+            <li>A scoped proposal with assumptions written down</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-head__text">
+        <span class="eyebrow">FAQ</span>
+        <h2 data-reveal>Questions?</h2>
+      </div>
+    </div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<script src="assets/js/data.js?v=11"></script>
+<script>
+  /* derived link targets for the contact cards */
+  if (window.SITE) {
+    SITE.mailtoEmail = "mailto:" + SITE.email;
+    SITE.telPhone = "tel:" + String(SITE.phone).replace(/[^\d+]/g, "");
+  }
+</script>
+<script src="assets/js/walkthroughs.js?v=11"></script>
+<script src="assets/js/main.js?v=11"></script>
+</body>
+</html>
